@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michigan Moms for Liberty</title>
+    <meta name="description" content="Michigan Moms is the official home of Moms for Liberty - Michigan, uniting parents, educators, and community members to protect parental rights, advocate for educational transparency, and empower families across the state.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES (Original Color Scheme) ===== */
+        :root {
+            --navy: #18284F;
+            --navy-light: #1E3266;
+            --navy-dark: #0F1A33;
+            --gold: #FFD54E;
+            --gold-dark: #C9A104;
+            --red: #CE3C37;
+            --red-dark: #832320;
+            --teal: #1D7989;
+            --teal-dark: #155B66;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --light-gray: #EDEDED;
+            --medium-gray: #9E9E9E;
+            --dark-text: #171717;
+            --body-text: #424242;
+            --pill-blue: #0B3D91;
+            --pill-blue-dark: #072C67;
+            --shadow-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+            --shadow-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+            --shadow-4: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--light-gray);
+            color: var(--body-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { color: var(--teal); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--gold); }
+        img { max-width: 100%; height: auto; }
+        .material-icons { vertical-align: middle; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--navy);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-3);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 72px;
+        }
+        .logo img {
+            height: 56px;
+            width: auto;
+            transition: var(--transition);
+        }
+        .logo img:hover { transform: scale(1.05); }
+
+        /* ===== NAVIGATION ===== */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+        .nav-links > li { position: relative; }
+        .nav-links > li > a, .nav-links > li > .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .nav-links > li > a:hover, .nav-links > li > .nav-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold);
+        }
+        .nav-links > li > a.active {
+            color: var(--gold);
+            background: rgba(255,213,78,0.1);
+        }
+        /* Dropdown */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 240px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-3);
+            padding: 8px 0;
+            z-index: 100;
+            animation: dropIn 0.2s ease;
+        }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-menu.show { display: block; }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark-text);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .dropdown-menu a:hover {
+            background: var(--off-white);
+            color: var(--teal);
+            padding-left: 24px;
+        }
+        .dropdown-menu .sub-header {
+            padding: 8px 20px 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--medium-gray);
+            letter-spacing: 1px;
+        }
+        .dropdown-menu .divider {
+            height: 1px;
+            background: var(--light-gray);
+            margin: 4px 0;
+        }
+
+        /* Header CTA pills */
+        .header-cta {
+            display: flex;
+            gap: 8px;
+            margin-left: 12px;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 22px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            white-space: nowrap;
+        }
+        .pill-donate {
+            background: var(--pill-blue);
+            color: var(--white);
+            border-color: var(--pill-blue);
+        }
+        .pill-donate:hover {
+            background: var(--pill-blue-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-2);
+        }
+        .pill-join {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+        .pill-join:hover {
+            background: var(--gold-dark);
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-2);
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .menu-toggle:hover { background: rgba(255,255,255,0.1); }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 72px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://michiganmoms.org/images/site/usa-flag-and-sunset-001.jpg') center/cover no-repeat;
+            filter: brightness(0.4);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 60px 24px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.15;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 700px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+        }
+        .btn-primary:hover {
+            background: var(--red-dark);
+            border-color: var(--red-dark);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-3);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold-dark);
+            color: #000;
+            border-color: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-3);
+        }
+
+        /* ===== SECTION LAYOUT ===== */
+        .section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-full {
+            padding: 80px 24px;
+        }
+        .section-dark {
+            background: var(--navy);
+            color: var(--white);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .section-dark .section-header h2 { color: var(--white); }
+        .section-header .accent-line {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            margin: 16px auto;
+            border-radius: 2px;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-dark .section-header p { color: rgba(255,255,255,0.7); }
+
+        /* ===== CARD GRID ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-3);
+            transform: translateY(-4px);
+        }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .card-icon .material-icons { color: var(--gold); font-size: 28px; }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .card p { font-size: 0.95rem; line-height: 1.7; }
+
+        /* ===== MISSION BANNER ===== */
+        .mission-banner {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 60px 24px;
+            text-align: center;
+        }
+        .mission-banner blockquote {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 300;
+            line-height: 1.6;
+            font-style: italic;
+            position: relative;
+            padding: 0 40px;
+        }
+        .mission-banner blockquote::before {
+            content: '\201C';
+            font-size: 5rem;
+            color: var(--gold);
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        .mission-banner .mission-tagline {
+            margin-top: 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        /* ===== EFFORTS LIST ===== */
+        .efforts-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .efforts-list li {
+            display: flex;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            align-items: flex-start;
+        }
+        .efforts-list li:last-child { border-bottom: none; }
+        .efforts-list .check-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .efforts-list .check-icon .material-icons { color: var(--white); font-size: 20px; }
+        .efforts-list li strong { color: var(--navy); }
+
+        /* ===== CHAPTERS GRID ===== */
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .chapter-chip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--navy);
+        }
+        .chapter-chip:hover {
+            box-shadow: var(--shadow-2);
+            transform: translateY(-2px);
+            color: var(--teal);
+        }
+        .chapter-chip .material-icons { color: var(--gold); }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-actions .btn-outline { border-color: var(--white); color: var(--white); }
+        .cta-actions .btn-outline:hover { background: var(--white); color: var(--red); }
+
+        /* ===== PAGE SECTIONS (SPA) ===== */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Page hero small */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 120px 24px 60px;
+            text-align: center;
+            margin-top: 72px;
+        }
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+        .page-hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .about-text p { margin-bottom: 16px; }
+        .values-list {
+            list-style: none;
+        }
+        .values-list li {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            align-items: flex-start;
+        }
+        .values-list li .material-icons {
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .values-list li strong { color: var(--navy); display: block; margin-bottom: 4px; }
+
+        /* ===== NEWS PAGE ===== */
+        .news-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .news-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .news-card:hover { box-shadow: var(--shadow-3); transform: translateY(-4px); }
+        .news-card-header {
+            background: var(--navy);
+            padding: 24px;
+        }
+        .news-card-header h3 { color: var(--white); font-size: 1.2rem; }
+        .news-card-body { padding: 24px; }
+        .news-card-body p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px; }
+
+        /* ===== RESOURCES PAGE ===== */
+        .resource-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            padding: 32px;
+            transition: var(--transition);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .resource-card:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); }
+        .resource-icon {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .resource-icon .material-icons { color: var(--white); font-size: 32px; }
+        .resource-card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.15rem; }
+        .resource-card p { font-size: 0.95rem; margin-bottom: 12px; }
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--teal);
+        }
+        .resource-link:hover { color: var(--gold); }
+
+        /* School directories */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .directory-chip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-1);
+            transition: var(--transition);
+            color: var(--navy);
+            font-weight: 500;
+        }
+        .directory-chip:hover {
+            box-shadow: var(--shadow-2);
+            transform: translateY(-2px);
+            color: var(--teal);
+        }
+        .directory-chip .material-icons { color: var(--teal); }
+
+        /* ===== CONTACT FORM ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .contact-form {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-2);
+            padding: 40px;
+        }
+        .contact-form h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group label .required { color: var(--red); }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--off-white);
+            color: var(--dark-text);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(29,121,137,0.15);
+        }
+        .form-group textarea { resize: vertical; min-height: 140px; }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+        .contact-info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+        }
+        .contact-info-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-info-icon .material-icons { color: var(--gold); font-size: 24px; }
+        .contact-info-item h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+        .contact-info-item p { font-size: 0.95rem; }
+
+        /* ===== INQUIRY LETTER PAGE ===== */
+        .letter-content {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-2);
+            padding: 48px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .letter-content h3 { color: var(--navy); margin: 24px 0 12px; font-size: 1.2rem; }
+        .letter-content p { margin-bottom: 12px; font-size: 0.95rem; }
+        .letter-content ul { margin: 12px 0 12px 24px; }
+        .letter-content ul li { margin-bottom: 8px; font-size: 0.95rem; }
+        .letter-placeholder {
+            background: var(--off-white);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--teal);
+        }
+        .letter-template {
+            background: var(--off-white);
+            border-left: 4px solid var(--navy);
+            padding: 32px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 24px;
+        }
+        .letter-template p { margin-bottom: 16px; }
+
+        /* ===== LEGAL PAGE ===== */
+        .legal-content {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-2);
+            padding: 48px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .legal-content h2 {
+            color: var(--navy);
+            font-size: 1.5rem;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        .legal-content h2:first-child { margin-top: 0; }
+        .legal-content p { margin-bottom: 12px; font-size: 0.95rem; }
+        .legal-content ul { margin: 12px 0 12px 24px; }
+        .legal-content ul li { margin-bottom: 8px; font-size: 0.95rem; }
+        .legal-toc {
+            background: var(--off-white);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .legal-toc ol { padding-left: 20px; }
+        .legal-toc li { margin-bottom: 8px; }
+        .legal-toc a { font-weight: 500; }
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+        .legal-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .legal-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        .legal-table tr:hover td { background: var(--off-white); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy-dark);
+            color: rgba(255,255,255,0.8);
+            padding: 48px 24px 24px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+        }
+        .footer h4 {
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .footer p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            margin-top: 40px;
+            text-align: center;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        .footer-bottom a { color: var(--gold); }
+
+        /* Search bar in footer */
+        .footer-search {
+            display: flex;
+            gap: 0;
+            margin-top: 8px;
+        }
+        .footer-search input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px 0 0 8px;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .footer-search input::placeholder { color: rgba(255,255,255,0.4); }
+        .footer-search input:focus { outline: none; border-color: var(--gold); }
+        .footer-search button {
+            padding: 10px 20px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .footer-search button:hover { background: var(--gold-dark); }
+
+        /* ===== TOAST/SNACKBAR ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-3);
+            font-size: 0.95rem;
+            z-index: 10000;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast .material-icons { color: var(--gold); }
+
+        /* ===== RIPPLE EFFECT ===== */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.8s;
+        }
+        .ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--off-white);
+            padding: 40px 24px;
+        }
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .header-cta { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--navy);
+                padding: 24px;
+                gap: 0;
+                overflow-y: auto;
+                z-index: 999;
+            }
+            .nav-links.mobile-open > li > a,
+            .nav-links.mobile-open > li > .nav-btn {
+                padding: 16px;
+                font-size: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                width: 100%;
+            }
+            .nav-links.mobile-open .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                background: rgba(255,255,255,0.05);
+                border-radius: 0;
+                display: none;
+            }
+            .nav-links.mobile-open .dropdown-menu.show { display: block; }
+            .nav-links.mobile-open .dropdown-menu a { color: rgba(255,255,255,0.8); }
+            .nav-links.mobile-open .dropdown-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.05); }
+            .nav-links.mobile-open .mobile-cta {
+                display: flex;
+                gap: 12px;
+                padding: 24px 16px;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+            .stats-inner { grid-template-columns: 1fr; gap: 16px; }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.05rem; }
+            .section { padding: 48px 16px; }
+            .section-header h2 { font-size: 2rem; }
+            .card { padding: 24px; }
+            .contact-form { padding: 24px; }
+            .letter-content { padding: 24px; }
+            .legal-content { padding: 24px; }
+            .letter-template { padding: 20px; }
+        }
+
+        /* ===== MEMBER BANNER ===== */
+        .member-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: -40px auto 0;
+            max-width: 900px;
+            box-shadow: var(--shadow-3);
+        }
+        .member-banner img {
+            display: block;
+            width: 100%;
+            transition: var(--transition);
+        }
+        .member-banner:hover img { transform: scale(1.02); }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--navy);
+            color: var(--gold);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 900;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: var(--shadow-3); }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="top">
+        <div class="header-inner">
+            <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+                <img src="https://michiganmoms.org/images/site/brand.png" alt="Michigan Moms For Liberty" width="332" height="120">
+            </a>
+            <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation">
+                <span class="material-icons" id="menuIcon">menu</span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="navigateTo('home'); return false;" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" onclick="navigateTo('news'); return false;" class="nav-link" data-page="news">News</a></li>
+                <li class="has-dropdown">
+                    <button class="nav-btn" onclick="toggleDropdown(this)">About Us <span class="material-icons" style="font-size:18px">expand_more</span></button>
+                    <div class="dropdown-menu" id="aboutDropdown">
+                        <a href="#" onclick="navigateTo('about'); return false;">About Us</a>
+                        <div class="divider"></div>
+                        <div class="sub-header">Chapters</div>
+                        <a href="https://portal.momsforliberty.org/chapters/wayne-county-mi/" target="_blank" rel="noopener">Wayne County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/oakland-county-mi/" target="_blank" rel="noopener">Oakland County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/macomb-county-mi/" target="_blank" rel="noopener">Macomb County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/genesee-county-mi/" target="_blank" rel="noopener">Genesee County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/kent-county-mi/" target="_blank" rel="noopener">Kent County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/kent-county-mi/" target="_blank" rel="noopener">Midland County</a>
+                        <a href="https://portal.momsforliberty.org/chapters/grand-traverse-county-mi/" target="_blank" rel="noopener">Grand Traverse County</a>
+                        <div class="divider"></div>
+                        <a href="https://www.momsforliberty.org/start-a-chapter/" target="_blank" rel="noopener">🚀 Start A Chapter</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="navigateTo('blog'); return false;" class="nav-link" data-page="blog">Blog</a></li>
+                <li><a href="https://portal.momsforliberty.org/events/search/?event_place_type=in_person&state_national=is_state&state=MI&search_category=place__county__icontains&q=&search=Search" target="_blank" rel="noopener" class="nav-link">Events</a></li>
+                <li class="has-dropdown">
+                    <button class="nav-btn" onclick="toggleDropdown(this)">Resources <span class="material-icons" style="font-size:18px">expand_more</span></button>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="navigateTo('resources'); return false;">All Resources</a>
+                        <div class="divider"></div>
+                        <a href="https://michiganmoms.org/images/resources/pdf/Know-Your-Parental-Rights-Opt-Out-MI-25-1205.pdf" target="_blank" rel="noopener">📄 How To Opt Out At School</a>
+                        <a href="#" onclick="navigateTo('inquiry-letter'); return false;">📝 School Inquiry Letter</a>
+                        <a href="#" onclick="navigateTo('school-directories'); return false;">🏫 School Directories</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="navigateTo('contact'); return false;" class="nav-link" data-page="contact">Contact Us</a></li>
+                <li class="mobile-cta" style="display:none;">
+                    <a href="https://secure.anedot.com/moms-for-liberty-wayne-county-mi/m4l_portal" target="_blank" rel="noopener" class="pill pill-donate">Donate</a>
+                    <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="pill pill-join">Join Now</a>
+                </li>
+            </ul>
+            <div class="header-cta">
+                <a href="https://secure.anedot.com/moms-for-liberty-wayne-county-mi/m4l_portal" target="_blank" rel="noopener" class="pill pill-donate ripple">Donate</a>
+                <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="pill pill-join ripple">Join Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1>The Fight for <span>Freedom</span> Begins at Home</h1>
+                <p>Across Michigan, parents are standing up, speaking out, and reclaiming their role in shaping the education and future of their children.</p>
+                <div class="hero-cta">
+                    <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="btn btn-primary ripple">
+                        <span class="material-icons">people</span> Join the Movement
+                    </a>
+                    <a href="#" onclick="navigateTo('about'); return false;" class="btn btn-outline ripple">
+                        <span class="material-icons">info</span> Learn More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Quote -->
+        <div class="mission-banner">
+            <blockquote>
+                Michigan Moms for Liberty welcomes every family, educator, and community member who believes that parents — not government systems — should direct how children are raised, taught, and protected.
+            </blockquote>
+            <div class="mission-tagline">Unite &bull; Educate &bull; Empower</div>
+        </div>
+
+        <!-- Member Banner -->
+        <div class="section" style="padding-bottom:0;">
+            <a href="https://portal.momsforliberty.org/memberships/applications/membership-application/" target="_blank" rel="noopener" class="member-banner fade-up">
+                <img src="https://michiganmoms.org/images/site/become-a-member.png" alt="Become a Member" width="972" height="351">
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stats-inner">
+                <div class="stat-item fade-up">
+                    <h3>7+</h3>
+                    <p>County Chapters</p>
+                </div>
+                <div class="stat-item fade-up">
+                    <h3>1000s</h3>
+                    <p>Engaged Parents</p>
+                </div>
+                <div class="stat-item fade-up">
+                    <h3>50+</h3>
+                    <p>States Nationwide</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- What We Do -->
+        <section class="section">
+            <div class="section-header fade-up">
+                <h2>What We're Fighting For</h2>
+                <div class="accent-line"></div>
+                <p>Defending parental rights, promoting transparency in education, and restoring trust between families and schools.</p>
+            </div>
+            <div class="card-grid">
+                <div class="card fade-up">
+                    <div class="card-icon"><span class="material-icons">visibility</span></div>
+                    <h3>Curriculum Transparency</h3>
+                    <p>Protecting transparency in curriculum and classroom materials, ensuring parents know what is being taught in public schools.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon"><span class="material-icons">gavel</span></div>
+                    <h3>Legislative Monitoring</h3>
+                    <p>Monitoring state legislation that affects student health education, parental consent, and privacy rights.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon"><span class="material-icons">campaign</span></div>
+                    <h3>Community Mobilization</h3>
+                    <p>Mobilizing parents and community members to attend school board meetings, share public comments, and hold decision-makers accountable.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon"><span class="material-icons">hub</span></div>
+                    <h3>Chapter Support</h3>
+                    <p>Supporting local chapters through volunteer coordination, educational workshops, and communications outreach.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Growing Movement -->
+        <section class="section-full section-dark">
+            <div style="max-width:1200px;margin:0 auto;">
+                <div class="section-header fade-up">
+                    <h2>A Growing Network</h2>
+                    <div class="accent-line"></div>
+                    <p>Building bridges between parents, grandparents, and educators across Michigan.</p>
+                </div>
+                <p style="max-width:800px;margin:0 auto 32px;text-align:center;color:rgba(255,255,255,0.8);font-size:1.05rem;line-height:1.7;">
+                    As national debates increasingly shift toward local school boards and state-level education policy, one fact has become clear: <strong style="color:var(--gold);">when parents are informed and involved, communities thrive</strong>. Our role is to provide the information, organization, and tools to make that possible.
+                </p>
+                <div class="chapters-grid fade-up" style="margin-top:40px;">
+                    <a href="https://portal.momsforliberty.org/chapters/wayne-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Wayne County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/oakland-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Oakland County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/macomb-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Macomb County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/genesee-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Genesee County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/kent-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Kent County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/kent-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Midland County
+                    </a>
+                    <a href="https://portal.momsforliberty.org/chapters/grand-traverse-county-mi/" target="_blank" rel="noopener" class="chapter-chip">
+                        <span class="material-icons">location_on</span> Grand Traverse County
+                    </a>
+                    <a href="https://www.momsforliberty.org/start-a-chapter/" target="_blank" rel="noopener" class="chapter-chip" style="background:var(--gold);color:#000;">
+                        <span class="material-icons" style="color:var(--navy);">add_circle</span> Start A Chapter
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>This Is Not Just a Movement — It's a Mission.</h2>
+            <p>If you believe in freedom, transparency, and accountability, join us today. When parents stand together, we are unstoppable.</p>
+            <div class="cta-actions">
+                <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="btn btn-gold ripple">
+                    <span class="material-icons">favorite</span> Join Moms for Liberty
+                </a>
+                <a href="https://secure.anedot.com/moms-for-liberty-wayne-county-mi/m4l_portal" target="_blank" rel="noopener" class="btn btn-outline ripple">
+                    <span class="material-icons">volunteer_activism</span> Donate
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div class="page" id="page-about">
+        <div class="page-hero">
+            <h1>About Us</h1>
+            <p>Defending parental rights across Wayne County and the state of Michigan.</p>
+        </div>
+        <section class="section">
+            <div class="about-grid fade-up">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>Moms for Liberty – Wayne County is the local chapter of the national Moms for Liberty organization. Our mission is to <strong>unite, educate, and empower</strong> parents, grandparents and community members across Wayne County and Michigan to defend parental rights, promote transparency in education, and protect the future of our children.</p>
+                    <p>At the national level, Moms for Liberty states: <em>"We are dedicated to fighting for the survival of America by unifying, educating and empowering parents to defend their parental rights at all levels of government."</em></p>
+                    <h3 style="margin-top:32px;">Our Vision</h3>
+                    <p>We envision a Michigan where parents play the primary role in their children's education and upbringing, where school systems operate with full transparency, and where strong local chapters across counties hold district and state education authorities accountable.</p>
+                    <p style="color:var(--teal);font-style:italic;font-weight:500;">National vision: "Americans empowered and thriving in a culture of Liberty."</p>
+                </div>
+                <div>
+                    <div class="card" style="background:linear-gradient(135deg, var(--navy), var(--navy-light)); color:var(--white);">
+                        <h3 style="color:var(--gold); margin-bottom:20px;">What We Stand For</h3>
+                        <ul class="values-list">
+                            <li>
+                                <span class="material-icons">shield</span>
+                                <div><strong style="color:var(--gold);">Parental Rights</strong> Every parent has the right to know what's being taught in school, to access curriculum information, and to participate in decisions affecting their child's education.</div>
+                            </li>
+                            <li>
+                                <span class="material-icons">visibility</span>
+                                <div><strong style="color:var(--gold);">Educational Transparency</strong> Schools and districts should be open about materials, policies, and procedures. Families deserve clear, timely information—no surprises.</div>
+                            </li>
+                            <li>
+                                <span class="material-icons">family_restroom</span>
+                                <div><strong style="color:var(--gold);">Family & Liberty</strong> When families engage, democracy works. Strong communities begin with active parent voice.</div>
+                            </li>
+                            <li>
+                                <span class="material-icons">public</span>
+                                <div><strong style="color:var(--gold);">Local Action, State Impact</strong> While education is national in scope, its impact is local. We work in Wayne County and build networks that scale state-wide.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:0;">
+            <div class="section-header fade-up">
+                <h2>Recent Efforts in Wayne County</h2>
+                <div class="accent-line"></div>
+            </div>
+            <ul class="efforts-list fade-up">
+                <li>
+                    <div class="check-icon"><span class="material-icons">check</span></div>
+                    <div>Partnered with parents and open-records advocates to <strong>request curriculum and classroom materials</strong> from school districts within Wayne County.</div>
+                </li>
+                <li>
+                    <div class="check-icon"><span class="material-icons">check</span></div>
+                    <div>Convened community information sessions to help parents understand <strong>state education proposals</strong> affecting health, social-emotional learning and parental consent policies.</div>
+                </li>
+                <li>
+                    <div class="check-icon"><span class="material-icons">check</span></div>
+                    <div>Supported local parents <strong>attending school board meetings</strong>, submitting public comments, and raising questions about budget, staffing and transparency.</div>
+                </li>
+                <li>
+                    <div class="check-icon"><span class="material-icons">check</span></div>
+                    <div>Continuing to <strong>expand our chapter network</strong> so that every district in Wayne County has a contact-person or team focused on parental engagement.</div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section" style="padding-top:0;">
+            <div class="card fade-up" style="max-width:800px;margin:0 auto;text-align:center;padding:48px;">
+                <h3 style="font-size:1.5rem;margin-bottom:16px;">Why This Matters Now</h3>
+                <p>In a time of rapid educational change—shifts in curriculum, policy, health mandates, and technology use—parents cannot afford to stay on the sidelines. Without an active parent voice, the defaults may drift away from family expectations. <strong>Your attendance, your voice, your network make all the difference.</strong></p>
+            </div>
+        </section>
+
+        <!-- Get Involved CTA -->
+        <section class="cta-section">
+            <h2>How You Can Get Involved</h2>
+            <p>Attend a chapter meeting. Become a volunteer. Stay informed. Take action locally.</p>
+            <div class="cta-actions">
+                <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="btn btn-gold ripple">
+                    <span class="material-icons">how_to_reg</span> Join Today
+                </a>
+                <a href="#" onclick="navigateTo('contact'); return false;" class="btn btn-outline ripple">
+                    <span class="material-icons">email</span> Contact Us
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== NEWS PAGE ==================== -->
+    <div class="page" id="page-news">
+        <div class="page-hero">
+            <h1>News & Updates</h1>
+            <p>Your official source for Michigan Moms For Liberty news, announcements, and milestones.</p>
+        </div>
+        <section class="section">
+            <div class="news-categories fade-up">
+                <div class="news-card">
+                    <div class="news-card-header">
+                        <h3>📰 News & Updates</h3>
+                    </div>
+                    <div class="news-card-body">
+                        <p>General public news, announcements, and educational articles. Stay informed with the latest from Michigan Moms — stories about education, family rights, community events, and statewide initiatives empowering parents.</p>
+                        <a href="https://michiganmoms.org/news" target="_blank" rel="noopener" class="resource-link">Read Articles <span class="material-icons" style="font-size:16px">arrow_forward</span></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-header">
+                        <h3>📢 Press Releases</h3>
+                    </div>
+                    <div class="news-card-body">
+                        <p>Official statements, policy positions, and media releases from Michigan Moms, Moms For Liberty – Wayne County Chapter, and Moms for Liberty Michigan. Stay up to date with announcements and advocacy alerts.</p>
+                        <a href="https://michiganmoms.org/news" target="_blank" rel="noopener" class="resource-link">View Releases <span class="material-icons" style="font-size:16px">arrow_forward</span></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-header">
+                        <h3>📚 Education & Advocacy</h3>
+                    </div>
+                    <div class="news-card-body">
+                        <p>A resource hub on parental rights, curriculum transparency, and education reform in Michigan. Learn how families can advocate for accountability in schools and uphold their right to direct their children's education.</p>
+                        <a href="#" onclick="navigateTo('resources'); return false;" class="resource-link">Explore Resources <span class="material-icons" style="font-size:16px">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== BLOG PAGE ==================== -->
+    <div class="page" id="page-blog">
+        <div class="page-hero">
+            <h1>Blog</h1>
+            <p>Insights, stories, and perspectives from the Michigan Moms for Liberty community.</p>
+        </div>
+        <section class="section">
+            <div class="card fade-up" style="max-width:800px;margin:0 auto;text-align:center;padding:48px;">
+                <span class="material-icons" style="font-size:64px;color:var(--medium-gray);margin-bottom:16px;">article</span>
+                <h3 style="margin-bottom:12px;">Blog Coming Soon</h3>
+                <p>We're preparing our blog with community stories, parenting insights, and educational updates. In the meantime, check our news page for the latest.</p>
+                <a href="#" onclick="navigateTo('news'); return false;" class="btn btn-primary ripple" style="margin-top:24px;">
+                    <span class="material-icons">newspaper</span> View News
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== RESOURCES PAGE ==================== -->
+    <div class="page" id="page-resources">
+        <div class="page-hero">
+            <h1>Resources</h1>
+            <p>Tools and information to help parents exercise their rights and engage effectively.</p>
+        </div>
+        <section class="section">
+            <div style="display:flex;flex-direction:column;gap:24px;">
+                <div class="resource-card fade-up">
+                    <div class="resource-icon"><span class="material-icons">description</span></div>
+                    <div>
+                        <h3>How To Opt Your Child Out At School</h3>
+                        <p>A comprehensive guide for Michigan parents on exercising their right to opt children out of specific school programs and activities. Download the official PDF resource.</p>
+                        <a href="https://michiganmoms.org/images/resources/pdf/Know-Your-Parental-Rights-Opt-Out-MI-25-1205.pdf" target="_blank" rel="noopener" class="resource-link">
+                            <span class="material-icons" style="font-size:18px">download</span> Download PDF
+                        </a>
+                    </div>
+                </div>
+                <div class="resource-card fade-up">
+                    <div class="resource-icon"><span class="material-icons">edit_note</span></div>
+                    <div>
+                        <h3>School Inquiry Letter</h3>
+                        <p>A template letter parents can use to formally request information about curriculum materials, classroom content, and teaching resources from their school district.</p>
+                        <a href="#" onclick="navigateTo('inquiry-letter'); return false;" class="resource-link">
+                            <span class="material-icons" style="font-size:18px">arrow_forward</span> View Template
+                        </a>
+                    </div>
+                </div>
+                <div class="resource-card fade-up">
+                    <div class="resource-icon"><span class="material-icons">school</span></div>
+                    <div>
+                        <h3>School Directories</h3>
+                        <p>Directory listings for public school districts in Wayne County with contact information to help parents engage with their local schools.</p>
+                        <a href="#" onclick="navigateTo('school-directories'); return false;" class="resource-link">
+                            <span class="material-icons" style="font-size:18px">arrow_forward</span> View Directories
+                        </a>
+                    </div>
+                </div>
+                <div class="resource-card fade-up">
+                    <div class="resource-icon"><span class="material-icons">menu_book</span></div>
+                    <div>
+                        <h3>Constitution Challenge</h3>
+                        <p>Test and expand your knowledge of the U.S. Constitution with the Moms for Liberty Constitution Challenge program.</p>
+                        <a href="https://portal.momsforliberty.org/constitution/" target="_blank" rel="noopener" class="resource-link">
+                            <span class="material-icons" style="font-size:18px">open_in_new</span> Take the Challenge
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SCHOOL INQUIRY LETTER PAGE ==================== -->
+    <div class="page" id="page-inquiry-letter">
+        <div class="page-hero">
+            <h1>Michigan School Inquiry Letter</h1>
+            <p>A template for parents to request curriculum transparency from their school district.</p>
+        </div>
+        <section class="section">
+            <div class="letter-content fade-up">
+                <h3>Moms for Liberty – Parent Guidance</h3>
+                <p>Parents can use this letter as a clear, professional way to request transparency about what their children will be taught in school — especially when lessons may touch on sensitive or value-based topics.</p>
+                <p>By submitting this letter to the school's FOIA Coordinator or administrative office, parents can obtain copies of books, handouts, digital curricula, and online resources planned for the academic year.</p>
+                <p>This empowers parents to make informed decisions, exercise their constitutional rights, and stay actively engaged in their child's education while maintaining a respectful and cooperative relationship with the school.</p>
+
+                <h3>Instructions For Use</h3>
+                <p>Replace the placeholders <span class="letter-placeholder">[placeholder info]</span> with information specific to you, your student, and district.</p>
+
+                <div class="letter-template">
+                    <p><span class="letter-placeholder">[Sender]</span><br>
+                    <span class="letter-placeholder">[Address Line 1]</span><br>
+                    <span class="letter-placeholder">[Address Line 2]</span><br>
+                    <span class="letter-placeholder">[Date]</span></p>
+
+                    <p><span class="letter-placeholder">[School FOIA Coordinator]</span><br>
+                    <span class="letter-placeholder">[School Name]</span><br>
+                    <span class="letter-placeholder">[Address]</span><br>
+                    <span class="letter-placeholder">[City, State ZIP]</span></p>
+
+                    <p>Dear <span class="letter-placeholder">[Name]</span>:</p>
+
+                    <p>I am a parent of a ___ grade student at <span class="letter-placeholder">[name of school]</span>, and I am writing to get detailed information about the materials that will be taught in my child's classroom, particularly in the area of <span class="letter-placeholder">[subject matter]</span>.</p>
+
+                    <p>As you know, the United States Supreme Court in <em>Mahmoud v. Taylor</em> ruled that parents have a constitutional right to opt their children out of objectionable material that violates their sincerely held religious beliefs. In order to make an informed decision, I need to know what materials are going to be used in the coming year.</p>
+
+                    <p>As a result, I am requesting the following information:</p>
+                    <ul>
+                        <li>A list of all printed materials (books, handouts, etc.), including name, author, and publisher (if available) that will be taught in the coming year; and</li>
+                        <li>A list of all digital lessons and digital teaching materials, including software and applications, to be used in the classroom, including, when available, links thereto.</li>
+                    </ul>
+
+                    <p>Because this request is pursuant to and necessary to effectuate a well-established constitutional right, there should be no fee for this request. This information is not being sought for commercial purposes. As to form, inspection of hard copies, electronic versions, or access to a Google Drive where the materials are placed are acceptable methods of delivery.</p>
+
+                    <p>If you deny any or all of this request, please cite each specific exemption you feel justifies the refusal to release the information and notify me of the appeal procedures available to me under the law.</p>
+
+                    <p>Thank you in advance for your cooperation.</p>
+
+                    <p>Sincerely,<br>
+                    <span class="letter-placeholder">[Sender]</span><br>
+                    <span class="letter-placeholder">[Sender Phone]</span><br>
+                    <span class="letter-placeholder">[Sender Email]</span></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SCHOOL DIRECTORIES PAGE ==================== -->
+    <div class="page" id="page-school-directories">
+        <div class="page-hero">
+            <h1>School Directories</h1>
+            <p>Wayne County public school district listings.</p>
+        </div>
+        <section class="section">
+            <div class="directory-grid fade-up">
+                <a href="https://michiganmoms.org/resources/school-directories/allen-park-public-schools" target="_blank" rel="noopener" class="directory-chip">
+                    <span class="material-icons">school</span> Allen Park Public Schools
+                </a>
+                <a href="https://michiganmoms.org/resources/school-directories/dearborn-public-schools" target="_blank" rel="noopener" class="directory-chip">
+                    <span class="material-icons">school</span> Dearborn Public Schools
+                </a>
+                <a href="https://michiganmoms.org/resources/school-directories/gibraltar-school-district" target="_blank" rel="noopener" class="directory-chip">
+                    <span class="material-icons">school</span> Gibraltar School District
+                </a>
+                <a href="https://michiganmoms.org/resources/school-directories/taylor-public-school-district" target="_blank" rel="noopener" class="directory-chip">
+                    <span class="material-icons">school</span> Taylor Public School District
+                </a>
+                <a href="https://michiganmoms.org/resources/school-directories/wyandotte-public-schools" target="_blank" rel="noopener" class="directory-chip">
+                    <span class="material-icons">school</span> Wyandotte Public Schools
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact">
+        <div class="page-hero">
+            <h1>Contact Us</h1>
+            <p>Have a question or want to get involved? Reach out to our team.</p>
+        </div>
+        <section class="section">
+            <div class="contact-wrapper fade-up">
+                <div class="contact-form">
+                    <h3>Send an Email</h3>
+                    <p style="color:var(--medium-gray);margin-bottom:24px;font-size:0.9rem;"><span style="color:var(--red);">*</span> Required field</p>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="contact_name">Name <span class="required">*</span></label>
+                            <input type="text" id="contact_name" name="contact_name" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact_email">Email <span class="required">*</span></label>
+                            <input type="email" id="contact_email" name="contact_email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact_subject">Subject <span class="required">*</span></label>
+                            <input type="text" id="contact_subject" name="contact_subject" required placeholder="What is this regarding?">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact_message">Message <span class="required">*</span></label>
+                            <textarea id="contact_message" name="contact_message" required placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary ripple" style="width:100%;justify-content:center;">
+                            <span class="material-icons">send</span> Send Email
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><span class="material-icons">language</span></div>
+                        <div>
+                            <h4>Website</h4>
+                            <p><a href="https://michiganmoms.org" target="_blank" rel="noopener">www.MichiganMoms.org</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><span class="material-icons">email</span></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@michiganmoms.org">info@michiganmoms.org</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><span class="material-icons">groups</span></div>
+                        <div>
+                            <h4>Organization</h4>
+                            <p>Moms for Liberty – Wayne County</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:32px;">
+                        <div class="card" style="background:var(--off-white);border:1px solid var(--light-gray);">
+                            <h3 style="font-size:1.1rem;margin-bottom:12px;">Want to Join?</h3>
+                            <p style="font-size:0.9rem;margin-bottom:16px;">Become a member and join the fight for parental rights in Michigan.</p>
+                            <a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener" class="btn btn-primary ripple" style="font-size:0.85rem;padding:10px 24px;">
+                                <span class="material-icons">person_add</span> Join Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== LEGAL PAGE ==================== -->
+    <div class="page" id="page-legal">
+        <div class="page-hero">
+            <h1>Legal Policy</h1>
+            <p>Cookies, Privacy & Website Use — Last Updated: November 2025</p>
+        </div>
+        <section class="section">
+            <div class="legal-content fade-up">
+                <div class="legal-toc">
+                    <h3 style="margin-bottom:12px;color:var(--navy);">Table of Contents</h3>
+                    <ol>
+                        <li><a href="#legal-intro">Introduction</a></li>
+                        <li><a href="#legal-defs">Definitions</a></li>
+                        <li><a href="#legal-cookies">Why We Use Cookies</a></li>
+                        <li><a href="#legal-types">Types of Cookies We Use</a></li>
+                        <li><a href="#legal-data">How We Use & Share Personal Data</a></li>
+                        <li><a href="#legal-choices">Your Choices & How to Manage Cookies</a></li>
+                        <li><a href="#legal-retention">Retention of Data</a></li>
+                        <li><a href="#legal-security">Security</a></li>
+                        <li><a href="#legal-changes">Changes to This Policy</a></li>
+                        <li><a href="#legal-contact">Contact Us</a></li>
+                        <li><a href="#legal-supp">Supplementary Terms</a></li>
+                    </ol>
+                </div>
+
+                <h2 id="legal-intro">1. Introduction</h2>
+                <p>Welcome to MichiganMoms.org (the "Website"), operated by Moms for Liberty – Wayne County ("we", "us", "our"). We are committed to protecting your privacy and ensuring transparency about how we collect and use information. This Policy explains how we use cookies and similar technologies, how we handle personal data, and your rights regarding that information.</p>
+                <p>By accessing or using the Website, you consent to this Policy and our use of cookies and data as described herein.</p>
+
+                <h2 id="legal-defs">2. Definitions</h2>
+                <ul>
+                    <li><strong>Personal Data:</strong> any information relating to an identifiable person who can be directly or indirectly identified.</li>
+                    <li><strong>Cookies:</strong> small text files placed on your device when you visit the Website.</li>
+                    <li><strong>Essential Cookies:</strong> necessary for the basic operation of the Website.</li>
+                    <li><strong>Non-essential Cookies:</strong> analytics, tracking, advertising, or preference cookies not strictly required.</li>
+                </ul>
+
+                <h2 id="legal-cookies">3. Why We Use Cookies & Similar Technologies</h2>
+                <ul>
+                    <li>To enable essential website functions (login, security, access to restricted content).</li>
+                    <li>To remember your preferences and settings.</li>
+                    <li>To gather analytics about how users interact with the Website.</li>
+                    <li>To display targeted or relevant information or collaborate with service providers.</li>
+                </ul>
+
+                <h2 id="legal-types">4. Types of Cookies We Use</h2>
+                <table class="legal-table">
+                    <thead>
+                        <tr><th>Category</th><th>Type</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Essential</td><td>Session, security cookies</td><td>Allow you to navigate the Website and use key features securely.</td></tr>
+                        <tr><td>Performance / Analytics</td><td>e.g., Google Analytics</td><td>Monitor usage, identify performance issues, optimise content.</td></tr>
+                        <tr><td>Functional / Preference</td><td>e.g., remembering form input</td><td>Store preferences to customise your experience.</td></tr>
+                        <tr><td>Third-Party / Advertising</td><td>Cookies set by external providers</td><td>Enable social media plug-ins or track campaigns.</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="legal-data">5. How We Use & Share Personal Data</h2>
+                <p>While cookies often do not themselves identify you as an individual, we may combine cookie information with other data you provide to enrich our understanding and communicate with you. We may share aggregated or anonymised data for research or campaign effectiveness. We do not sell your personal data to unrelated third parties.</p>
+
+                <h2 id="legal-choices">6. Your Choices & How to Manage Cookies</h2>
+                <ul>
+                    <li>You can block or delete cookies via your browser settings.</li>
+                    <li>You can opt out of specific non-essential cookies via the cookie-consent banner when offered.</li>
+                    <li>Disabling non-essential cookies may mean some features are less functional or less personalised.</li>
+                </ul>
+
+                <h2 id="legal-retention">7. Retention of Data</h2>
+                <p>We retain cookie and usage data only for as long as necessary to fulfil the purposes outlined in this Policy or as required by law.</p>
+
+                <h2 id="legal-security">8. Security</h2>
+                <p>We implement appropriate technical and organizational safeguards designed to protect your data from unauthorised access, alteration, disclosure or destruction. However, no internet transmission or electronic storage is completely secure.</p>
+
+                <h2 id="legal-changes">9. Changes to This Policy</h2>
+                <p>We may update this Policy from time to time. When we do, we will post the updated version on the Website and update the "Last Updated" date above.</p>
+
+                <h2 id="legal-contact">10. Contact Us</h2>
+                <p>For questions about this Policy or our practices, contact:<br>
+                Moms for Liberty – Wayne County<br>
+                📧 <a href="mailto:info@michiganmoms.org">info@michiganmoms.org</a><br>
+                🌐 <a href="https://michiganmoms.org" target="_blank" rel="noopener">www.MichiganMoms.org</a></p>
+
+                <h2 id="legal-supp">11. Supplementary Terms</h2>
+                <p>Please also review our full Privacy Policy, Terms of Use, and Donor and Membership Data Policy, which govern other aspects of your engagement with us.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <img src="https://michiganmoms.org/images/site/brand.png" alt="Michigan Moms For Liberty" style="height:60px;margin-bottom:16px;filter:brightness(1.2);">
+                <p><strong>Moms for Liberty – Wayne County</strong> is dedicated to the survival of America by unifying, educating and empowering parents to defend their parental rights at all levels of government. Moms for Liberty Inc. is a 501(c)(4) organization. Donations to Moms for Liberty are NOT tax deductible to the donor.</p>
+                <div class="footer-search" style="max-width:360px;">
+                    <input type="text" placeholder="Search..." id="footerSearch" onkeydown="if(event.key==='Enter'){window.open('https://michiganmoms.org/search?q='+this.value,'_blank')}">
+                    <button onclick="window.open('https://michiganmoms.org/search?q='+document.getElementById('footerSearch').value,'_blank')">Search</button>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="navigateTo('home'); return false;"><span class="material-icons" style="font-size:16px">home</span> Home</a></li>
+                    <li><a href="#" onclick="navigateTo('about'); return false;"><span class="material-icons" style="font-size:16px">info</span> About Us</a></li>
+                    <li><a href="#" onclick="navigateTo('news'); return false;"><span class="material-icons" style="font-size:16px">newspaper</span> News</a></li>
+                    <li><a href="#" onclick="navigateTo('resources'); return false;"><span class="material-icons" style="font-size:16px">folder</span> Resources</a></li>
+                    <li><a href="#" onclick="navigateTo('contact'); return false;"><span class="material-icons" style="font-size:16px">email</span> Contact Us</a></li>
+                    <li><a href="#" onclick="navigateTo('legal'); return false;"><span class="material-icons" style="font-size:16px">policy</span> Legal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Take Action</h4>
+                <ul class="footer-links">
+                    <li><a href="https://portal.momsforliberty.org/chapters/136/memberships/applications/add/" target="_blank" rel="noopener"><span class="material-icons" style="font-size:16px">person_add</span> Join Now</a></li>
+                    <li><a href="https://secure.anedot.com/moms-for-liberty-wayne-county-mi/m4l_portal" target="_blank" rel="noopener"><span class="material-icons" style="font-size:16px">volunteer_activism</span> Donate</a></li>
+                    <li><a href="https://portal.momsforliberty.org/events/search/?event_place_type=in_person&state_national=is_state&state=MI" target="_blank" rel="noopener"><span class="material-icons" style="font-size:16px">event</span> Events</a></li>
+                    <li><a href="https://www.momsforliberty.org/start-a-chapter/" target="_blank" rel="noopener"><span class="material-icons" style="font-size:16px">add_circle</span> Start A Chapter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025. All Rights Reserved — <a href="https://michiganmoms.org">MichiganMoms.org</a></p>
+            <p style="margin-top:4px;"><em>Powered by <a href="https://apexstrategy.online" target="_blank" rel="noopener">Apex Strategy, LLC</a></em></p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="material-icons">keyboard_arrow_up</span>
+    </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="material-icons">check_circle</span>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // ===== SPA NAVIGATION =====
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Show target
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+            // Update nav active
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('mobile-open');
+            document.getElementById('menuIcon').textContent = 'menu';
+            // Close dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('show'));
+            // Trigger fade-ups
+            setTimeout(() => observeElements(), 100);
+        }
+
+        // ===== MOBILE MENU =====
+        function toggleMobileMenu() {
+            const nav = document.getElementById('navLinks');
+            const icon = document.getElementById('menuIcon');
+            nav.classList.toggle('mobile-open');
+            icon.textContent = nav.classList.contains('mobile-open') ? 'close' : 'menu';
+            // Show mobile CTAs
+            const mobileCta = nav.querySelector('.mobile-cta');
+            if (mobileCta) mobileCta.style.display = nav.classList.contains('mobile-open') ? 'flex' : 'none';
+        }
+
+        // ===== DROPDOWNS =====
+        function toggleDropdown(btn) {
+            const menu = btn.nextElementSibling;
+            const wasOpen = menu.classList.contains('show');
+            // Close all
+            document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('show'));
+            if (!wasOpen) menu.classList.add('show');
+        }
+        // Close dropdowns on outside click
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.has-dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('show'));
+            }
+        });
+
+        // ===== CONTACT FORM =====
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.contact_name.value;
+            const email = form.contact_email.value;
+            const subject = form.contact_subject.value;
+            const message = form.contact_message.value;
+
+            // Build mailto link (mirrors Joomla contact behavior)
+            const mailtoUrl = `mailto:info@michiganmoms.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
+            window.location.href = mailtoUrl;
+
+            showToast('Opening your email client...');
+            form.reset();
+        }
+
+        // ===== TOAST =====
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-up:not(.visible)').forEach(el => observer.observe(el));
+        }
+        observeElements();
+
+        // ===== BACK TO TOP =====
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 400) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // ===== HEADER SHADOW ON SCROLL =====
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 10) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                header.style.boxShadow = 'var(--shadow-3)';
+            }
+        });
+    </script>
+</body>
+</html>
